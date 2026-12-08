@@ -3170,6 +3170,241 @@
     }
   }
 </style>
+<style>
+  /* ==================== ZWÖLF NÄCHTE (eigener Abschnitt vor dem Schlussbild) ==================== */
+  .section-zwoelf {
+    padding: 13vh 0 14vh;
+    background: linear-gradient(180deg, var(--color-warm-white) 0%, var(--color-cream) 30%);
+  }
+
+  /* Karte in der Sprache der Preiskarten: warmes Weiß, Haarlinie, zwei goldene Ecken */
+  .zwoelf-card {
+    position: relative;
+    max-width: 1080px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: minmax(0, 11fr) minmax(0, 9fr);
+    background: var(--color-warm-white);
+    border: 1px solid rgba(201, 169, 110, 0.3);
+  }
+
+  .zwoelf-card::before,
+  .zwoelf-card::after {
+    content: '';
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    border: 1px solid var(--color-gold);
+    pointer-events: none;
+  }
+
+  .zwoelf-card::before {
+    top: -1px;
+    left: -1px;
+    border-right: none;
+    border-bottom: none;
+  }
+
+  .zwoelf-card::after {
+    bottom: -1px;
+    right: -1px;
+    border-left: none;
+    border-top: none;
+  }
+
+  .zwoelf-text {
+    padding: 4.6rem 4rem 4.6rem 4.4rem;
+  }
+
+  .zwoelf-eyebrow {
+    font-family: var(--font-body);
+    font-weight: 300;
+    font-size: 0.7rem;
+    letter-spacing: 0.5em;
+    text-transform: uppercase;
+    color: var(--color-text-bronze);
+    opacity: 0.85;
+    margin-bottom: 1.7rem;
+  }
+
+  .zwoelf-headline {
+    font-family: var(--font-display);
+    font-weight: 300;
+    font-size: clamp(2.1rem, 3.3vw, 3rem);
+    line-height: 1.15;
+    color: var(--color-text-dark);
+    letter-spacing: -0.005em;
+    margin-bottom: 1.9rem;
+  }
+
+  .zwoelf-headline em {
+    font-style: italic;
+    color: var(--color-text-bronze);
+  }
+
+  .zwoelf-lead {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(1.2rem, 1.5vw, 1.36rem);
+    line-height: 1.55;
+    color: var(--color-text-soft);
+    margin-bottom: 1.5rem;
+  }
+
+  .zwoelf-body {
+    font-family: var(--font-body);
+    font-weight: 300;
+    font-size: clamp(0.98rem, 1.1vw, 1.05rem);
+    line-height: 1.75;
+    color: var(--color-text-dark);
+  }
+
+  .zwoelf-entry {
+    padding: 4.6rem 4.4rem 4.6rem 4rem;
+    border-left: 1px solid rgba(201, 169, 110, 0.3);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .zwoelf-label {
+    display: block;
+    font-family: var(--font-body);
+    font-weight: 300;
+    font-size: 0.7rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--color-text-bronze);
+    margin-bottom: 0.9rem;
+  }
+
+  .zwoelf-input {
+    display: block;
+    width: 100%;
+    padding: 1.15rem 1.2rem;
+    font-family: var(--font-body);
+    font-weight: 300;
+    font-size: 1rem;
+    line-height: 1.3;
+    color: var(--color-text-dark);
+    background: #fffdf9;
+    border: 1px solid rgba(58, 46, 31, 0.28);
+    border-radius: 0;
+    -webkit-appearance: none;
+    appearance: none;
+    outline: none;
+    cursor: text;
+    transition: border-color 0.4s ease, box-shadow 0.4s ease;
+  }
+
+  .zwoelf-input::placeholder {
+    color: rgba(90, 84, 74, 0.5);
+  }
+
+  .zwoelf-input:focus {
+    border-color: var(--color-gold);
+    box-shadow: 0 0 0 3px rgba(201, 169, 110, 0.22);
+  }
+
+  .zwoelf-button {
+    margin-top: 0.9rem;
+    border-radius: 0;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
+  .zwoelf-button:focus-visible {
+    outline: 1px solid var(--color-gold);
+    outline-offset: 3px;
+  }
+
+  .zwoelf-button:disabled {
+    opacity: 0.55;
+    cursor: default;
+  }
+
+  .zwoelf-status {
+    min-height: 1.4em;
+    margin-top: 0.75rem;
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 0.88rem;
+    line-height: 1.5;
+    color: var(--color-text-bronze);
+  }
+
+  .zwoelf-note {
+    margin-top: 0.45rem;
+    font-family: var(--font-body);
+    font-weight: 300;
+    font-size: 0.8rem;
+    line-height: 1.65;
+    color: var(--color-text-soft);
+  }
+
+  .zwoelf-note a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-color: rgba(201, 169, 110, 0.8);
+  }
+
+  .zwoelf-done[hidden] {
+    display: none;
+  }
+
+  .zwoelf-done {
+    outline: none;
+    animation: zwoelfIn 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .zwoelf-done-head {
+    font-family: var(--font-display);
+    font-weight: 300;
+    font-size: clamp(2.1rem, 3.3vw, 3rem);
+    line-height: 1.15;
+    color: var(--color-text-dark);
+    margin-bottom: 1.2rem;
+  }
+
+  .zwoelf-done-text {
+    font-family: var(--font-body);
+    font-weight: 300;
+    font-size: clamp(0.98rem, 1.1vw, 1.05rem);
+    line-height: 1.75;
+    color: var(--color-text-dark);
+  }
+
+  @keyframes zwoelfIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 1024px) {
+    .zwoelf-text { padding: 3.6rem 2.8rem; }
+    .zwoelf-entry { padding: 3.6rem 2.8rem; }
+  }
+
+  @media (max-width: 768px) {
+    .section-zwoelf { padding: 9vh 0 10vh; }
+    .zwoelf-card { grid-template-columns: 1fr; max-width: 480px; }
+    .zwoelf-text { padding: 2.7rem 1.8rem 2.3rem; }
+    .zwoelf-eyebrow { margin-bottom: 1.3rem; }
+    .zwoelf-headline { margin-bottom: 1.3rem; }
+    .zwoelf-lead { margin-bottom: 1.1rem; }
+    .zwoelf-lead-mehr { display: none; }
+    .zwoelf-entry {
+      padding: 2.3rem 1.8rem 2.8rem;
+      border-left: none;
+      border-top: 1px solid rgba(201, 169, 110, 0.3);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .zwoelf-done { animation: none; }
+  }
+</style>
 </head>
 <body>
 
@@ -3866,6 +4101,37 @@
             <p>Ja. Doch der Preis steigt. Der Early Bird kostet 1.000 € mit 6 Monaten App Luzide und gilt bis zum 10. Januar 2027. Danach kostet der Kurs 1.490 € mit 12 Monaten App Luzide.</p>
           </div>
         </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== ZWÖLF NÄCHTE (Eintrag in die Liste, sendet direkt an MailerLite) ==================== -->
+<section class="section section-zwoelf" id="zwoelf-naechte" aria-labelledby="zwoelfTitel">
+  <div class="section-inner">
+    <div class="zwoelf-card reveal">
+      <div class="zwoelf-text">
+        <div class="zwoelf-eyebrow">Zwölf Nächte</div>
+        <h2 class="zwoelf-headline" id="zwoelfTitel">Erst der Traum,<br><em>dann der Tag.</em></h2>
+        <p class="zwoelf-lead">Du träumst jede Nacht. Mehrfach.<span class="zwoelf-lead-mehr"> Die Frage war nie, ob du träumst. Die Frage ist: Wie viel davon bringst du mit in den Tag?</span></p>
+        <p class="zwoelf-body">Zwölf Nächte lang führst du Traumtagebuch, und ich gehe mit. Vom 25. Dezember bis zum 5. Januar bekommst du jeden Morgen eine kurze Mail von mir: eine Sache für den Morgen, eine für die Nacht. Kostenlos.</p>
+      </div>
+      <div class="zwoelf-entry">
+        <form class="zwoelf-form" id="zwoelfForm" action="https://assets.mailerlite.com/jsonp/1432497/forms/206329940058047848/subscribe" method="post" novalidate>
+          <div class="zwoelf-fields" id="zwoelfFields">
+            <label class="zwoelf-label" for="zwoelfEmail">Deine E-Mail-Adresse</label>
+            <input class="zwoelf-input" id="zwoelfEmail" name="fields[email]" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="deine@email.de" required>
+            <input type="hidden" name="ml-submit" value="1">
+            <input type="hidden" name="anticsrf" value="true">
+            <button class="investment-cta zwoelf-button" type="submit"><span>Ich bin dabei</span></button>
+            <p class="zwoelf-status" id="zwoelfStatus" role="status" aria-live="polite"></p>
+            <p class="zwoelf-note">Mit deinem Eintrag bekommst du die Mails zu den zwölf Nächten und danach Neuigkeiten und Angebote zu KLARHEIT und zur App Luzide. Abmeldung jederzeit möglich. Mehr in der <a href="https://www.deinlebendeinprojekt.de/impressum-datenschutz" target="_blank" rel="noopener">Datenschutzerklärung</a>.</p>
+          </div>
+          <div class="zwoelf-done" id="zwoelfDone" tabindex="-1" hidden>
+            <p class="zwoelf-done-head">Danke.</p>
+            <p class="zwoelf-done-text">Gleich kommt eine kurze Mail auf Englisch, Betreff „Confirmation email“. Bitte klick dort auf „Confirm your email“, erst dann bist du dabei. Schau auch im Spam-Ordner nach.</p>
+          </div>
+        </form>
       </div>
     </div>
   </div>
@@ -4727,5 +4993,126 @@
 
 </script>
 
+<script>
+/* Schutz für den Spiegel-Abschnitt (zweiter Abschnitt der Seite). Er darf nur während des Übergangs
+   vom Hero fest über dem Bild liegen. Rechnet ScrollTrigger weiter unten neu (Fenstergröße geändert,
+   Handy gedreht, direkter Link zu einem Abschnitt), setzt es ihn sonst dauerhaft über die ganze Seite. */
+(function () {
+  'use strict';
+  var mirror = document.getElementById('mirrorSection');
+  if (!mirror || typeof ScrollTrigger === 'undefined') return;
+  function heroEnd() {
+    var all = ScrollTrigger.getAll();
+    for (var i = 0; i < all.length; i++) {
+      var t = all[i].trigger;
+      if (t && t.classList && t.classList.contains('hero-transition')) return all[i].end;
+    }
+    return null;
+  }
+  function free() {
+    if (!mirror.classList.contains('is-fixed')) return;
+    var end = heroEnd();
+    if (end !== null && window.scrollY > end + 2) mirror.classList.remove('is-fixed');
+  }
+  ScrollTrigger.addEventListener('refresh', free);
+  window.addEventListener('scroll', free, { passive: true });
+  window.klarheitSpiegelFrei = free;
+})();
+</script>
+
+<script>
+/* Zwölf Nächte: eigenes Formular, sendet direkt an MailerLite (wie auf luzide.app, kein fremdes Skript).
+   MailerLite antwortet lesbar mit {"success": true} oder mit Fehlern, danach richtet sich die Meldung. */
+(function () {
+  'use strict';
+  var form = document.getElementById('zwoelfForm');
+  if (!form) return;
+  var fields = document.getElementById('zwoelfFields');
+  var done = document.getElementById('zwoelfDone');
+  var status = document.getElementById('zwoelfStatus');
+  var input = document.getElementById('zwoelfEmail');
+  var button = form.querySelector('button[type="submit"]');
+  var MAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  var TEXT = {
+    mail: 'Bitte gib eine gültige E-Mail-Adresse ein.',
+    sendet: 'Wird gesendet …',
+    fehler: 'Das hat gerade nicht geklappt. Bitte gleich noch einmal.'
+  };
+  var sending = false;
+
+  function say(text) { status.textContent = text || ''; }
+
+  // Rückgabe: 'ok' (eingetragen), 'mail' (Adresse abgelehnt) oder 'fehler'
+  async function sendToMailerLite(data) {
+    try {
+      var r = await fetch(form.action, { method: 'POST', body: data });
+      var j = null;
+      try { j = await r.json(); } catch (e) {}
+      if (j && typeof j.success === 'boolean') {
+        if (j.success) return 'ok';
+        return (j.errors && j.errors.fields && j.errors.fields.email) ? 'mail' : 'fehler';
+      }
+      return r.ok ? 'ok' : 'fehler';
+    } catch (e) {
+      return 'fehler';
+    }
+  }
+
+  input.addEventListener('input', function () { if (status.textContent) say(''); });
+
+  // Link direkt zu diesem Abschnitt (…/#zwoelf-naechte): Die Seite springt beim Laden nach oben.
+  // Deshalb hier gezielt zur Karte gehen, sofort und noch ein paar Mal, bis Schriften und Bilder stehen.
+  // Sobald der Besucher selbst scrollt, tippt oder klickt, wird nichts mehr nachgeführt.
+  if (location.hash === '#zwoelf-naechte') {
+    var card = form.closest('.zwoelf-card');
+    var touched = false;
+    ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (name) {
+      window.addEventListener(name, function () { touched = true; }, { passive: true, once: true });
+    });
+    var jump = function () {
+      if (touched) return;
+      if (window.klarheitSpiegelFrei) window.klarheitSpiegelFrei();
+      var nav = document.getElementById('topNav');
+      var gap = card.getBoundingClientRect().top - ((nav ? nav.offsetHeight : 0) + 24);
+      if (Math.abs(gap) < 2) return;
+      var y = Math.max(0, Math.round(window.scrollY + gap));
+      try {
+        if (typeof lenis !== 'undefined' && lenis) { lenis.scrollTo(y, { immediate: true, force: true }); return; }
+      } catch (e) {}
+      window.scrollTo(0, y);
+    };
+    jump();
+    [150, 500, 1000, 2000, 3200].forEach(function (ms) { setTimeout(jump, ms); });
+    window.addEventListener('load', function () { jump(); setTimeout(jump, 300); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(jump);
+  }
+
+  form.addEventListener('submit', async function (ev) {
+    ev.preventDefault();
+    if (sending) return;
+    var value = input.value.trim();
+    if (!MAIL.test(value)) { say(TEXT.mail); input.focus(); return; }
+    input.value = value;
+    sending = true;
+    button.disabled = true;
+    say(TEXT.sendet);
+    var result = await sendToMailerLite(new FormData(form));
+    sending = false;
+    button.disabled = false;
+    if (result === 'ok') {
+      form.reset();
+      say('');
+      fields.hidden = true;
+      done.hidden = false;
+      try { done.focus({ preventScroll: true }); } catch (e) {}
+    } else if (result === 'mail') {
+      say(TEXT.mail);
+      input.focus();
+    } else {
+      say(TEXT.fehler);
+    }
+  });
+})();
+</script>
 </body>
 </html>
